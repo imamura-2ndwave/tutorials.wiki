@@ -1,5 +1,35 @@
 # Vagrantチュートリアル
 
+## Vagrantの導入経緯
+
+今までは各自がローカルにXAMPPやMAMPで環境構築して開発をしていました。複数のプロジェクトを管理するようになってくるとPHPやMySQLのバージョンが異なってきたり、プロジェクトごとにphp.iniやmy.cnfの設定が異なる場合もあり管理が煩雑になっていました。またローカルとステージングでOSが異なることによる問題も発生していました。
+
+### Vagrantの導入メリット
+
+- 本番環境に近い環境で開発をすることができる
+- 環境構築を一度してしまえばbox化して全員と共有することが可能
+  - 社外の人等にもboxファイルを渡せばまったく同じ環境を開発できる
+- 公開ネットワーク設定することで社内へ公開することができる
+- 複数のプロジェクトを構築する際も別々の環境を構築することができる
+
+### インフラツールについて
+
+| 種類                                | ツール名            | 概要                  |h
+| Orchestration - アプリケーションデプロイ | Capistrano        | Ruby 製の自動デプロイツール           |
+| Orchestration - アプリケーションデプロイ | Deployer          | PHP 製の自動デプロイツール            |
+| Configuration - ミドルウェアレベルの設定 | Chef              | Ruby 製のサーバ設定や更新自動化ツール   |
+| Configuration - ミドルウェアレベルの設定 | Puppet            | Ruby 製のサーバ設定や更新自動化ツール   |
+| Configuration - ミドルウェアレベルの設定 | Ansible           | Python 製のサーバ設定や更新自動化ツール |
+| Bootstrapping - ＯSのインストール設定   | Vagrant           | Ruby 製の仮想開発環境構築ツール        |
+| Bootstrapping - ＯSのインストール設定   | Docker            | コンテナ型のアプリケーション実行環境     |
+| Bootstrapping - ＯSのインストール設定   | Packer            | マシン・イメージの自動生成や管理ツール    |
+| VitualTechnology - 仮想化技術        | VirtualBox        | 仮想マシン                         |
+| VitualTechnology - 仮想化技術        | VMWare            | 仮想マシン                         |
+| VitualTechnology - 仮想化技術        | Hyper-V           | 仮想マシン                         |
+| VitualTechnology - 仮想化技術        | Parallels Desktop | 仮想マシン                         |
+
+他にもたくさんありますが、今回のチュートリアルでは Vagrant, VirtualBoxを使用します。
+
 ## インフラツールの導入
 
 ### Vagrantダウンロード＆インストール
@@ -62,9 +92,14 @@ $ vagrant init centos/7
 $ vagrant up
 ```
 
+- https://app.vagrantup.com/boxes/search
+  - `vagrant init` するときのboxはここから探します。
+  - https://app.vagrantup.com/centos/boxes/7 今回はこのboxを使用しています。
+
 ### 初期 Vagrantfile
 
 vagrant init コマンドにより下記の Vagrantfile が生成されます。
+Vagrantfile ファイルはrubyで記述されています。
 
 ```
 # -*- mode: ruby -*-
