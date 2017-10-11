@@ -413,7 +413,7 @@ Vagrant.configure("2") do |config|
   # ホスト名の設定
   config.vm.hostname = "swave.example.com"
   # ネットワーク設定
-  config.vm.network "private_network", ip: "192.168.33.10"
+  config.vm.network :private_network, ip: "192.168.33.10"
 end
 ```
 
