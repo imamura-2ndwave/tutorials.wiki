@@ -780,11 +780,15 @@ MySQLのrootユーザーの新しいパスワードは: `MySQL5.7` とします�
 8 rows in set (0.00 sec)
 ```
 
+### MySQLユーザーの作成＆権限反映
+
 ```
 > GRANT ALL PRIVILEGES ON *.* TO vagrant@localhost IDENTIFIED BY 'MySQL5.7';
 > FLUSH PRIVILEGES;
 > SELECT Host, User FROM mysql.user;
 ```
+
+- `vagrant@localhost` ユーザーが追加されて入ればok
 
 ### .mylogin.cnf
 
