@@ -26,3 +26,13 @@ $ vagrant plugin install vagrant-hostsupdater
 $ vagrant plugin install vagrant-share
 $ vagrant plugin install vagrant-vbguest
 ```
+
+## Vagrant プラグインの更新
+
+```
+$ vagrant plugin update
+```
+
+最新版がインストールされていると思うが、念のため実行する。
+プラグインも定期的に更新するようにする。
+
