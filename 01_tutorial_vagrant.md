@@ -1,1 +1,28 @@
 # Vagrantチュートリアル
+
+## Vagrantダウンロード＆インストール
+
+- Virtual Box https://www.virtualbox.org/wiki/Downloads
+- Vagrant https://www.vagrantup.com/downloads.html
+- 各種最新版をインストールする。定期的にアップデートを行う。
+
+```
+$ vagrant -v
+Vagrant 2.0.0
+$ VBoxManage -v
+5.1.28r117968
+```
+
+バージョンを確認する。
+上記と異なっていても問題ありません。
+
+## Vagrant プラグインの導入
+
+```
+$ vagrant plugin list
+
+* 足りないものはインストール
+$ vagrant plugin install vagrant-hostsupdater
+$ vagrant plugin install vagrant-share
+$ vagrant plugin install vagrant-vbguest
+```
