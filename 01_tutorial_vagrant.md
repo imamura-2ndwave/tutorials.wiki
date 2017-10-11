@@ -20,6 +20,12 @@ $ VBoxManage -v
 
 ```
 $ vagrant plugin list
+vagrant-hostsupdater (1.0.2)
+  - Version Constraint: > 0
+vagrant-share (1.1.9, system)
+  - Version Constraint: > 0
+vagrant-vbguest (0.15.0)
+  - Version Constraint: > 0
 
 * 足りないものはインストール
 $ vagrant plugin install vagrant-hostsupdater
@@ -35,4 +41,3 @@ $ vagrant plugin update
 
 最新版がインストールされていると思うが、念のため実行する。
 プラグインも定期的に更新するようにする。
-
