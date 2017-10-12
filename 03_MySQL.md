@@ -15,6 +15,6 @@ $ sudo systemctl start mysqld
 $ sudo systemctl stop mysqld
 * MySQLサービスの再起動
 $ sudo systemctl restart mysqld
-* MySQLサービスのステータス確認
+* MySQLサービスの起動状態確認
 $ sudo systemctl status mysqld
 ```
