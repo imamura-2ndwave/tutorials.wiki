@@ -8,3 +8,13 @@
 
 ## データベースコマンド
 
+```
+* MySQLサービスの起動
+$ sudo systemctl start mysqld
+* MySQLサービスの停止
+$ sudo systemctl stop mysqld
+* MySQLサービスの再起動
+$ sudo systemctl restart mysqld
+* MySQLサービスのステータス確認
+$ sudo systemctl status mysqld
+```
