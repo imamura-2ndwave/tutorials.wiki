@@ -18,3 +18,33 @@ $ sudo systemctl restart mysqld
 * MySQLサービスの起動状態確認
 $ sudo systemctl status mysqld
 ```
+
+## データベースサーバへの接続
+
+```
+* rootユーザーでログイン
+$ mysql -u root -p
+パスワード: MySQL5.7
+
+* vagrantユーザーでログイン
+$ mysql -u vagrant -p
+パスワード: MySQL5.7
+
+* .mylogin.cnf ファイルを利用してログイン
+$ mysql
+パスワード: 不要
+```
+
+## データベースサーバからの切断
+
+```
+> exit
+```
+
+## >について
+
+ターミナルコマンドの先頭を $ で表したように、MySQLサーバに接続するとターミナルが mysql> で始まるようになります。
+> とある場合はMySQLサーバに接続したあとにコマンドを入力するのだと思ってください。
+
+## 文字化け対策ができているかの確認
+
