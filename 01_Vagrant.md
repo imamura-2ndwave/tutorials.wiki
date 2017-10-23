@@ -659,7 +659,7 @@ mysql  Ver 14.14 Distrib 5.7.19, for Linux (x86_64) using  EditLine wrapper
 #====================
 # Global Buffer
 key_buffer_size = 32M
-innodb_buffer_pool_size = 512M
+innodb_buffer_pool_size = 256M
 innodb_log_buffer_size = 8M
 
 #====================
