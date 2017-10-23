@@ -307,8 +307,8 @@ $ vim Vagrantfile
 Vagrant.configure("2") do |config|
   # Boxの設定
   config.vm.box = "centos/7"
-  # ホスト名の設定
-  config.vm.hostname = "swave.example.com"
+  # ホスト名の設定(vagrant-hostsupdater)
+  config.vm.hostname = "tutorial.com"
   # ネットワーク設定
   config.vm.network :private_network, ip: "192.168.33.10"
 end
@@ -321,7 +321,7 @@ $ vagrant reload
 ```
 
 - http://192.168.33.10
-- http://swave.example.com
+- http://tutorial.com
 - [テストページ](https://i.gyazo.com/67414ce9992bbfe176100a8c88ee692b.png) が表示されればok
 
 ### DocumentRootにHTMLファイルを作成して表示
