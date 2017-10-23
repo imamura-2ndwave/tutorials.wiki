@@ -229,62 +229,6 @@ $ vagrant ssh-config --host=tutorial-vagrant >> ~/.ssh/config
 
 SSHに関しては以上です。引き続きvagrant内で環境設定を進めます。仮想環境へSSH接続し、rootユーザーに昇格してください。
 
-### yumのミラーサイト設定
-
-パッケージの更新の際に海外のミラーサイトを選択されてしまうとパッケージのダウンロードだけでかなりの時間がかかってしまいます。
-日本のミラーサイトを指定することでダウンロード時間を短縮します。
-
-- `/etc/yum/pluginconf.d/fastestmirror.conf` をバックアップ
-- `/etc/yum/pluginconf.d/fastestmirror.conf` へinclude_only, preferの2行追記します。
-
-```
-# cp /etc/yum/pluginconf.d/fastestmirror.conf /etc/yum/pluginconf.d/fastestmirror.conf.org
-# cat << EOS | sudo tee -a /etc/yum/pluginconf.d/fastestmirror.conf
-include_only=.jp
-prefer=ftp.iij.ad.jp
-EOS
-```
-
-`cat << EOS ... EOS` はヒアドキュメントです。
-
-### yumのミラーサイト設定確認
-
-```
-# yum repolist
-```
-
-### yumのアップデート
-
-OSをアップデートします。
-
-```
-# yum -y update
-```
-
-### yumの自動アップデート
-
-```
-# yum -y install yum-cron
-```
-
-- 設定ファイルのバックアップ
-- apply_updates=yes指定で自動アップロートの有効化
-
-```
-# cp /etc/yum/yum-cron.conf /etc/yum/yum-cron.conf.org
-# grep "apply_updates" /etc/yum/yum-cron.conf
-
-# sed -i 's/apply_updates = no/apply_updates = yes/' /etc/yum/yum-cron.conf
-# diff /etc/yum/yum-cron.conf /etc/yum/yum-cron.conf.org
-```
-
-- yum-cronの起動、有効化
-
-```
-# systemctl start yum-cron
-# systemctl enable yum-cron
-```
-
 ### 開発ツールの導入
 
 インストールしておいて損はないです。日本語サポートだったり、zip, unzip, wget コマンドなどその他便利コマンドがインストールされます。
@@ -338,55 +282,6 @@ Permissive
 # getenforce
 Disabled
 ```
-
-### chrony(NTP)のインストール
-
-- chrony インストール、起動、有効化
-- CentOS7では標準インストールされています。念のため入れます。
-
-```
-# yum -y install chrony
-# systemctl start chronyd
-# systemctl enable chronyd
-```
-
-- chrony の時刻同期状態を確認する
-
-```
-# chronyc sources
-210 Number of sources = 4
-MS Name/IP address         Stratum Poll Reach LastRx Last sample
-===============================================================================
-^? y.ns.gin.ntt.net              2   6     1    17  +3410us[+3410us] +/-  101ms
-^* chobi.paina.net               2   6    37    89  -4845ns[ +305us] +/-   27ms
-^- time.platformnine.com         3   6    77    25   -726us[ -726us] +/-   70ms
-^- 34nm.com                      2   6    77    23   -144us[ -144us] +/-  180ms
-```
-
-- M ソースのモードを示します。
-  - `^` はサーバーを接続している参照クロック
-  - `=` はピアを接続している参照クロック
-  - `#` はローカル接続している参照クロック
-- S ソースの状態を示します。
-  - `*` はchronyd が現在同期しているソースを示します。
-  - `+` は選択されたソースと結合される受け入れ可能なソースを示します。
-  - `-` は受け入れ可能なソースで結合アルゴリズムに除外されたものを示します。
-  - `?` は接続が切断されたソース、またはパケットがすべてのテストをパスしないソースを示します。
-  - `x` はchronyd が falsetickerと考える(その時間が他の大半のソースと一致しない)クロックを示します。
-  - `~` は時間の変動性が大きすぎるように見えるソースを示します。
-  - `?` は条件が少なくとも3つのサンプルが収集されるまで開始時に表示されます。
-- Name/IP address
-  - ソースの名前またはIPアドレス、または参照クロックの参照IDを表示します。
-- Stratum
-  - ソースの階層を示します。
-- Poll
-  - ソースがポーリングされる間隔。底が2の対数を表わしたもの。値が6であれば2の6乗。
-- Reach
-  - 最近の8回の通信で有効な返信が受信されたかどうかを示す。値が377で最近8回の通信が全て成功。
-- LastRX
-  - ソースから最後の受信したのがいつだったかを示す。通常は秒単位。10y（10年）は、まだ、受信できていない。
-- Last sample
-  - ローカルクロックと最後に測定されたソースのオフセットを表示する。
 
 ### Apache2.4をインストール
 
@@ -449,39 +344,6 @@ DocumentRoot "/var/www/html"
 ```
 
 - 確認できたら削除
-
-### 最新版のGitをインストールする
-
-- CentOS7の標準のGitはバージョンが古すぎるのでアンインストール
-
-```
-# git --version
-git version 1.8.3.1
-
-# yum -y remove git
-```
-
-- Gitのインストールに必要なパッケージのインストール
-
-```
-# yum -y install curl-devel expat-devel gettext-devel openssl-devel zlib-devel perl-ExtUtils-MakeMaker
-```
-
-- https://www.kernel.org/pub/software/scm/git 最新バージョンを確認する
-
-```
-# GITVERSION="2.14.2" &&
-wget https://www.kernel.org/pub/software/scm/git/git-$GITVERSION.tar.gz &&
-tar -zxf git-$GITVERSION.tar.gz &&
-cd git-$GITVERSION &&
-make prefix=/usr/local all &&
-make prefix=/usr/local install &&
-cd ../ &&
-rm -rf git-$GITVERSION* &&
-unset GITVERSION &&
-exec bash &&
-git --version
-```
 
 ### Gitの設定
 
@@ -612,19 +474,6 @@ http://2ndtrac.com/trac/swave/wiki/comopser
 # yum -y install --enablerepo=remi-php71 composer
 ```
 
-### Composer 高速化
-
-Composerは一般(vagrant)ユーザーで実行する。
-
-```
-$ composer -V
-Composer version 1.4.2 2017-05-17 08:17:52
-
-$ composer config -g repos.packagist composer https://packagist.jp
-$ composer global require hirak/prestissimo
-$ composer clear-cache
-```
-
 ### MySQL5.7 のインストール
 
 - MariaDBのアンインストール
@@ -729,11 +578,10 @@ default-character-set = utf8mb4
 
 ```
 # cat /var/log/mysql/mysql-error.log | grep 'temporary password' | awk -F ': ' '{print $NF}'
-rrssYir.5cpK
 ```
 
 MySQLの最低限のセキュリティ設定を行ってくれる `mysql_secure_installation` コマンドを実施します。
-MySQLのrootユーザーの新しいパスワードは: `MySQL5.7` とします。
+MySQLのrootユーザーの新しいパスワードは: `MySQL5.7` としてください。
 
 ```
 # mysql_secure_installation
@@ -814,84 +662,6 @@ $ mysql
 
 - ログインできることを確認
 
-#### rootユーザーで実施
-
-```
-# mysql_config_editor set --user=root --password
-# mysql_config_editor set --user=root --password --login-path=mysqldump
-# mysql_config_editor print --all
-[client]
-user = root
-password = *****
-[mysqldump]
-user = root
-password = *****
-```
-
-```
-$ mysql
-```
-
-- ログインできることを確認
-
-### ログローテート
-
-```
-# vi /etc/logrotate.d/httpd
-
-/var/log/httpd/*log {
-    daily
-    rotate 60
-    dateext
-    compress
-    delaycompress
-    notifempty
-    missingok
-    sharedscripts
-
-    postrotate
-        /sbin/service httpd reload > /dev/null 2>/dev/null || true
-    endscript
-}
-```
-
-```
-# chmod 644 /etc/logrotate.d/httpd
-# logrotate -dv /etc/logrotate.d/httpd
-# ls -lrt /var/log/httpd
-```
-
-```
-# vi /etc/logrotate.d/mysql
-
-/var/log/mysql/mysql-error.log
-/var/log/mysql/mysql-query.log
-/var/log/mysql/mysql-slow.log {
-    daily
-    rotate 30
-    dateext
-    compress
-    delaycompress
-    notifempty
-    missingok
-    sharedscripts
-
-    postrotate
-        # just if mysqld is really running
-        if test -x /usr/bin/mysqladmin && /usr/bin/mysqladmin ping &>/dev/null
-        then
-            /usr/bin/mysqladmin flush-logs
-        fi
-    endscript
-}
-```
-
-```
-# chmod 644 /etc/logrotate.d/mysql
-# logrotate -dv /etc/logrotate.d/mysql
-# ls -lrt /var/log/mysql
-```
-
 ### Nodejs, yarnのインストール
 
 - https://nodejs.org/ja/download/package-manager
@@ -935,17 +705,6 @@ alias dep='vendor/bin/dep'
 EOS
 ```
 
-- `~/.bash_github` 作成
-
-```
-$ cat << EOS | tee -a ~/.bash_github
-if [ -f ~/.ssh/keys/github ]; then
-    eval `ssh-agent` 1>/dev/null 2>/dev/null
-    ssh-add ~/.ssh/keys/github 1>/dev/null 2>/dev/null
-fi
-EOS
-```
-
 - `~/.bashrc` 作成
 
 ```
@@ -956,10 +715,6 @@ fi
 
 if [ -f ~/.bash_aliases ]; then
     . ~/.bash_aliases
-fi
-
-if [ -f ~/.bash_github ]; then
-    . ~/.bash_github
 fi
 EOS
 ```
