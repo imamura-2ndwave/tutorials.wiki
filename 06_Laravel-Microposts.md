@@ -1,6 +1,6 @@
 # Laravel Microposts
 
-## Laravel5.5 インストール
+## Laravel5.5 サーバ要件
 
 - PHP >= 7.0.0
 - OpenSSL PHP拡張
@@ -9,6 +9,9 @@
 - Tokenizer PHP拡張
 - XML PHP拡張
 
+上記の要件を満たしていること。
+
+## Laravel5.5 インストール
 
 ターミナルでComposerのcreate-projectコマンドを実行し、Laravelをインストールします。
 
