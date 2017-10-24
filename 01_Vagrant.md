@@ -674,27 +674,13 @@ MySQLのrootユーザーの新しいパスワードは: `MySQL5.7` としてく�
 
 - `vagrant@localhost` ユーザーが追加されて入ればok
 
-### .mylogin.cnf
-
-#### 一般(vagrant)ユーザーで実施
+### ログイン確認
 
 ```
-$ mysql_config_editor set --user=vagrant --password
-$ mysql_config_editor set --user=vagrant --password --login-path=mysqldump
-$ mysql_config_editor print --all
-[client]
-user = vagrant
-password = *****
-[mysqldump]
-user = vagrant
-password = *****
+$ mysql -u vagrant -p
 ```
 
-```
-$ mysql
-```
-
-- ログインできることを確認
+ログインできることを確認する。
 
 ### Nodejs, yarnのインストール
 
