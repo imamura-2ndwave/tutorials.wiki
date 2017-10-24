@@ -186,3 +186,98 @@ tinker 上で、データベースの接続先を返す DB::connection(); を実
 ログとして `=> Illuminate\Database\MySqlConnection {#723}` のような表示が出てくればデータベースと接続できています。
 
 `PDOException with message 'SQLSTATE[HY000] [2002] Connection refused'` とメッセージが返ってきた場合にはデータベースの接続ができていません。まずは、データベースの起動を確認し、起動しているのに接続されていなければ、再度先ほどの設定ファイルを見直してください。
+
+## トップページの作成
+
+共通で利用するレイアウトやエラーメッセージなども実装しておきましょう。
+トップページは welcome.blade.php をそのまま修正していきましょう。
+
+`routes/web.php`
+
+```
+Route::get('/', function () {
+    return view('welcome');
+});
+```
+
+最初から用意されているルーティングをそのまま利用したいと思います。
+
+### View 共通レイアウト
+
+`resources/views/layouts/app.blade.php`
+
+```
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Microposts</title>
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    </head>
+    <body>
+        @include('components.header')
+        <div class="container">
+            @include('components.messages')
+            @yield('content')
+        </div>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    </body>
+</html>
+```
+
+### View メッセージ
+
+`resources/views/components/messages.blade.php`
+
+```
+@if (count($errors) > 0)
+    @foreach ($errors->all() as $error)
+        <div class="alert alert-warning">{{ $error }}</div>
+    @endforeach
+@endif
+```
+
+### View ヘッダー（ナビバー）
+
+```
+<header>
+    <nav class="navbar navbar-inverse navbar-static-top">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">Microposts</a>
+            </div>
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                <ul class="nav navbar-nav navbar-right">
+                    <li><a href="#">Signup</a></li>
+                    <li><a href="#">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+```
+
+### View トップページ
+
+`resources/views/welcome.blade.php`
+
+```
+@extends('layouts.app')
+
+@section('content')
+    <div class="center jumbotron">
+        <div class="text-center">
+            <h1>Welcome to the Microposts</h1>
+        </div>
+    </div>
+@endsection
+```
