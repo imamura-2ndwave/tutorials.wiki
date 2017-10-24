@@ -355,3 +355,157 @@ Migrated: 2014_10_12_100000_create_password_resets_table
 ```
 
 ユーザテーブル以外にもパスワードリセット用のマイグレーションファイルが予め作成されており、このときにパスワードリセット用のテーブルも作成されます。パスワードリセットについて詳しく知りたい方は[https://readouble.com/laravel/5.5/ja/authentication.html](認証 - Laravel 5.5)のパスワードリセットの項目をご覧ください。
+
+マイグレーションで実際に作成されたテーブルをMySQLコマンドの `describe users;` で確認してみるのも良いでしょう。
+
+## User モデルの確認
+
+こちらも Laravel プロジェクトを作成した時点で用意されています。
+
+`app/User.php`
+
+```
+class User extends Authenticatable
+{
+    use Notifiable;
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = [
+        'name', 'email', 'password',
+    ];
+
+    /**
+     * The attributes that should be hidden for arrays.
+     *
+     * @var array
+     */
+    protected $hidden = [
+        'password', 'remember_token',
+    ];
+}
+```
+
+### $table
+
+モデルと接続されるテーブル名は、モデル名によって決められます。例えば、 Message モデルは messages テーブルと自動的に接続されます。この規則を破って独自のモデル名を付けたい場合に、 $table を使用します。例えば、 Message モデルだけど、 msg テーブルを使いたいとなれば $table = 'msg' とすれば接続されます。
+
+今回は User モデルに対して `users` テーブル名で、規則通りなので省略されています。
+
+### $fillable
+
+```
+    protected $fillable = [
+        'name', 'email', 'password',
+    ];
+```
+
+後ほど、下記のように create() を使って一気にデータを代入し、そのままユーザを作成するというコードが登場します。
+このように一気にデータを代入し保存するときには、その Model ファイルの中に $fillable を定義し、一気に代入可能なパラメータを配列として代入しておく必要があります。
+
+```
+User::create([
+    'name' => $data['name'],
+    'email' => $data['email'],
+    'password' => bcrypt($data['password']),
+]);
+```
+
+$fillableを定義しない場合は次のようにして保存するしかありません。
+
+```
+$user = new User;
+$user->name = $request->name;
+$user->email = $request->email;
+$user->password = bcrypt($request->password);
+$user->save();
+```
+
+$fillable は想定していないパラメータへのデータ代入を防ぎ、なおかつ、一気にデータを代入するために利用されます。セキュリティを意識したものです。
+
+### bcrypt()
+
+bcrypt() は暗号化する関数です。セキュリティの観点から、パスワードは暗号化してからデータベースに保存すべきで、パスワードを平文（そのまま）保存すべきではありません。まともなプロジェクトならパスワードは必ず暗号化します。
+
+tinker を起動してどんな暗号化が行われるか確認しておきましょう。
+
+```
+>>> $password = bcrypt('secret')
+=> "$2y$10$QS.UWlfBbMaw35/FjCJbtOtYCRjmD5UqbAEBrXRUan2cMB7StDtLO"
+```
+
+`$password = bcrypt('secret')` を何度も実行するとわかりますが、暗号化された暗号文も一定ではなく変化します。
+しかし、下記のように、 Hash::check() を利用すると、どのような暗号文でもちゃんと元々`secret` だったことを判定することができます。
+
+```
+>>> Hash::check('secret', $password)
+=> true
+
+>>> Hash::check('secret1', $password)
+=> false
+```
+
+ログイン認証時には内部で Hash::check() が呼び出されて暗号化されたパスワードと一致しているか確認しています。
+ユーザ登録時のパスワードを、暗号化してからデータベースに保存することでき、更に、ログイン時にもパスワードの一致を確認することができます。
+
+### $hidden
+
+秘匿しておきたいカラムを指定しておくと、よしなに隠してくれます。例えば、 tinker で User::first() で取得したときに、 $hidden = ['password'] と代入されていると、 passoword は表示されません。ただし、 User::first()->password と明示すれば表示されます。
+
+```
+>>> use App\User;
+>>> User::first()->password
+
+>>> use App\User
+>>> User::all()
+=> Illuminate\Database\Eloquent\Collection {#735
+     all: [],
+   }
+
+>>> $user = new User
+>>> $user->name = 'test'
+>>> $user->email = 'test@test.com'
+>>> $user->password = bcrypt('test')
+>>> $user->save()
+>>> User::all()
+=> Illuminate\Database\Eloquent\Collection {#723
+     all: [
+       App\User {#736
+         id: 1,
+         name: "test",
+         email: "test@test.com",
+         created_at: "2017-10-25 01:46:55",
+         updated_at: "2017-10-25 01:46:55",
+       },
+     ],
+   }
+```
+
+最後の all() の結果を見ると、 password が表示されていません。これは Model ファイル側のコードで $hidden として設定されているからです。
+tinkerで以下もコードも試してみましょう。
+
+```
+>>> User::first()
+=> App\User {#740
+     id: 1,
+     name: "test",
+     email: "test@test.com",
+     created_at: "2017-10-25 01:46:55",
+     updated_at: "2017-10-25 01:46:55",
+   }
+>>> User::first()->password
+=> "$2y$10$23XgNp6uYkRDPPucZ8sXCeetTcW8/U5j6wCVyKS21b41m/LZ3McSu"
+```
+
+## Router
+
+ユーザを登録するための Controller も予め用意されています。 `app/Http/Controllers/Auth/RegisterController.php` です。
+これについては次で解説します。
+
+ここでは、ルーティングを下記のように設定してください。
+
+`routes/web.php` ユーザ登録のルーティング追加
+
