@@ -41,6 +41,19 @@ $ composer create-project --prefer-dist laravel/laravel /data/microposts "5.5.*"
 Laravelをインストールできたら、Webサーバのドキュメント／Webルートがpublicディレクトリになるように設定してください。
 このディレクトリのindex.phpは、アプリケーションへ送信された、全HTTPリクエストを始めに処理するフロントコントローラとして動作します。
 
+```
+$ sudo vim /etc/httpd/conf.d/microposts.conf
+
+<VirtualHost *:80>
+    DocumentRoot /data/microposts
+
+    <Directory /data/microposts>
+        AllowOverride All
+        Require all granted
+    </Directory>
+</VirtualHost>
+```
+
 ### 設定ファイル
 
 フレームワークで使用する設定ファイルは全てconfigディレクトリ下に設置しています。
