@@ -9,6 +9,13 @@
 
 Vagrantfileに上記を追記して、仮想マシンを再起動して設定を反映させてください。
 
+```
+$ vagrant ssh
+$ ls -l /data
+```
+
+`/data/microposts` ディレクトリがマウントされていることを確認する。
+
 ## Laravel5.5 サーバ要件
 
 - PHP >= 7.0.0
@@ -23,9 +30,10 @@ Vagrantfileに上記を追記して、仮想マシンを再起動して設定を
 ## Laravel5.5 インストール
 
 ターミナルでComposerのcreate-projectコマンドを実行し、Laravelをインストールします。
+インストール先は `/data/microposts` とします。
 
 ```
-$ composer create-project --prefer-dist laravel/laravel microposts "5.5.*"
+$ composer create-project --prefer-dist laravel/laravel /data/microposts "5.5.*"
 ```
 
 ### Publicディレクトリ
