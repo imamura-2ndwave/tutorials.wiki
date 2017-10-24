@@ -722,3 +722,30 @@ $ vagrant package
 ```
 
 このコマンドを実行すると Vagrantfile と同じ箇所に package.box ファイルが作成されます。
+
+## オマケ
+
+### boxファイルから環境構築
+
+```
+$ vagrant box add tutorial package.box
+$ vagrant box list
+```
+
+テストディレクトリを作成
+
+```
+$ cd ..
+$ mkdir test-vagrant
+$ cd test-vagrant
+```
+
+テストディレクトリでチュートリアルの仮想環境を構築
+
+```
+$ vagrant init tutorial
+$ vagrant up
+$ vagrant ssh
+```
+
+boxファイルを相手に渡せばこれだけで同じ環境を作ることができます。
