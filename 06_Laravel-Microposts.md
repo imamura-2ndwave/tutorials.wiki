@@ -43,11 +43,20 @@ ComposerかLaravelインストーラを使ってインストールしていれ�
 .env環境ファイルにMySQLデータベースへの接続情報を記載します。
 
 ```
-
+DB_DATABASE=microposts
+DB_USERNAME=vagrant
+DB_PASSWORD=MySQL5.7
 ```
 
 ### その他の設定
 
 Laravelのその他の設定は、最初に指定する必要がありません。すぐに開発を開始しても大丈夫です！
-しかし、config/app.phpファイルと、その中の記述を確認しておいたほうが良いでしょう。
+しかし、config/app.phpファイルと、その中の記述を確認しておきましょう。
 アプリケーションに合わせ変更したい、timezoneやlocalのような多くのオプションが含まれています。
+
+```
+    'timezone' => 'Asia/Tokyo',
+    'locale' => 'ja',
+```
+
+タイムゾーンと言語設定は最初に変更しておきましょう。
