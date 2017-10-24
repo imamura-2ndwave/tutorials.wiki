@@ -1,3 +1,10 @@
+# Laravel
+
+## Laravelとは
+
+Laravelは、Webアプリケーションを効率的かつ高度に開発できるWebアプリケーションフレームワークです。
+更にセキュリティにも気を配られており、安全とも言えます。また、Laravelを使ったWebアプリケーションは、PHPを使用して開発していきます。
+
 # Laravel Microposts
 
 ## Vagrant共有フォルダ設定
@@ -43,6 +50,23 @@ $ cd /data/microposts
 $ php artisan --version
 Laravel Framework 5.5.18
 ```
+
+## Git
+
+### リポジトリの初期化
+
+```
+$ git init
+```
+
+### リポジトリのコミット
+
+```
+$ git add .
+$ git commit -m "init Laravel Project"
+```
+
+## Laravelインストール設定
 
 ### Publicディレクトリ
 
@@ -111,3 +135,54 @@ Laravelのその他の設定は、最初に指定する必要がありません�
 ```
 
 タイムゾーンと言語設定は最初に変更しておきましょう。
+
+## Git
+
+```
+$ git status
+$ git diff
+$ git add .
+$ git commit -m 'set timezone'
+```
+
+## tinker起動
+
+Laravel では php artisan tinker というコマンドを実行すると、Laravel の機能を REPL が起動します。
+php -a と php artisan tinker との違いは、 Laravel ファイルが読み込まれるかどうかです。
+
+```
+$ php artisan tinker
+```
+
+下記のようなログが出て、 >>> というPHPコマンド待受状態になります。
+
+```
+Psy Shell v0.7.2 (PHP 5.5.9-1ubuntu4.20 — cli) by Justin Hileman
+>>>
+```
+
+## tinker終了
+
+exit; で tinker を終了することができます。
+
+```
+>>> exit;
+```
+
+## コードを変更したら tinker も再起動必須
+
+Laravel プロジェクト上の PHP コードを変更すると tinker も再起動しないと変更後の PHP コードは反映されません。
+注意してください。
+
+## データベースとLaravelの接続設定
+
+一度接続されているか確認するために tinker を起動(php artisan tinker)します。
+tinker 上で、データベースの接続先を返す DB::connection(); を実行してみましょう。
+
+```
+>>> DB::connection();
+```
+
+ログとして `=> Illuminate\Database\MySqlConnection {#723}` のような表示が出てくればデータベースと接続できています。
+
+`PDOException with message 'SQLSTATE[HY000] [2002] Connection refused'` とメッセージが返ってきた場合にはデータベースの接続ができていません。まずは、データベースの起動を確認し、起動しているのに接続されていなければ、再度先ほどの設定ファイルを見直してください。
