@@ -362,7 +362,7 @@ Disabled
 # yum -y install httpd
 # httpd -v
 Server version: Apache/2.4.6 (CentOS)
-Server built:   Aug 23 2017 15:47:21
+Server built:   Oct 19 2017 20:39:16
 ```
 
 - Apache2.4の起動、有効化、ステータス確認
