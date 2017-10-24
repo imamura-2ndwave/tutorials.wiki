@@ -373,6 +373,33 @@ Server built:   Oct 19 2017 20:39:16
 # systemctl status httpd
 ```
 
+### 静的ファイルがキャッシュされる問題の対応
+
+- http://tipshare.info/view/4f3481ee4b21227814000001
+- http://httpd.apache.org/docs/2.0/ja/mod/core.html
+
+VirtualBoxの共有フォルダに設定したディレクトリは、外部ストレージ的な扱いになります。
+その際、Apache側でファイル更新の検知ができなくなります。
+
+解決方法として httpd.conf に静的ファイルをキャッシュしない設定を追記します。
+また、設定ファイルを更新する際は万が一動作しなくなった時にすぐ戻せるようにバックアップを取ってから作業する癖をつけておきましょう。
+
+```
+# cp /etc/httpd/conf/httpd.conf /etc/httpd/conf/httpd.conf.org
+```
+
+```
+# vi /etc/httpd/conf/httpd.conf
+EnableMMAP off
+EnableSendfile off
+```
+
+設定ファイルを更新したらApacheを再起動して反映させます。
+
+```
+# systemctl restart httpd
+```
+
 ### Vagrantfileの更新、反映
 
 ```
