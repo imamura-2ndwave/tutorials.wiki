@@ -1,5 +1,14 @@
 # Laravel Microposts
 
+## Vagrant共有フォルダ設定
+
+```
+  # 共有フォルダ設定
+  config.vm.synced_folder "../microposts", "/data/microposts", create: true, owner: 'apache', group: 'apache', mount_options: ['dmode=777', 'fmode=777']
+```
+
+Vagrantfileに上記を追記して、仮想マシンを再起動して設定を反映させてください。
+
 ## Laravel5.5 サーバ要件
 
 - PHP >= 7.0.0
