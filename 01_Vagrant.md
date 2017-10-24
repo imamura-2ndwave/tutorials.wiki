@@ -92,8 +92,8 @@ $ sudo chmod 777 /etc/hosts
 ## チュートリアル開始
 
 ```
-$ mkdir -p ~/projects/tutorials/tutorial-vagrant
-$ cd ~/projects/tutorials/tutorial-vagrant
+$ mkdir -p ~/tutorials/tutorial-vagrant
+$ cd ~/tutorials/tutorial-vagrant
 $ vagrant init centos/7
 $ vagrant up
 ```
