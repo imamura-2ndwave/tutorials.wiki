@@ -66,6 +66,10 @@ $ sudo vim /etc/httpd/conf.d/microposts.conf
 $ sudo systemctl restart httpd
 ```
 
+http://tutorial.example.com へアクセスし、次のようなLaravelの画面が表示されればok
+
+![https://i.gyazo.com/feae0a52a32afb3b9f3e8507f28a354a.png](https://i.gyazo.com/feae0a52a32afb3b9f3e8507f28a354a.png)
+
 ### 設定ファイル
 
 フレームワークで使用する設定ファイルは全てconfigディレクトリ下に設置しています。
