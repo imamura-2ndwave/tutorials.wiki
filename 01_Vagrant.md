@@ -453,6 +453,7 @@ OpenSSL PHP拡張	Mbstring PHP拡張	XML PHP拡張
 ; エラーログ関連
 error_reporting = E_ALL | E_STRICT
 display_errors = On
+display_startup_errors = On
 log_errors = On
 error_log = /var/log/php_error.log
 
