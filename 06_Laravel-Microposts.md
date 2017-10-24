@@ -1,11 +1,13 @@
 # Laravel Microposts
 
-PHP >= 7.0.0
-OpenSSL PHP拡張
-PDO PHP拡張
-Mbstring PHP拡張
-Tokenizer PHP拡張
-XML PHP拡張
+## Laravel5.5 インストール
+
+- PHP >= 7.0.0
+- OpenSSL PHP拡張
+- PDO PHP拡張
+- Mbstring PHP拡張
+- Tokenizer PHP拡張
+- XML PHP拡張
 
 
 ターミナルでComposerのcreate-projectコマンドを実行し、Laravelをインストールします。
