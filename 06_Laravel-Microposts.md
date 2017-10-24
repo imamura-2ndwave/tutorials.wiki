@@ -509,3 +509,10 @@ tinkerで以下もコードも試してみましょう。
 
 `routes/web.php` ユーザ登録のルーティング追加
 
+## ルート定義
+
+```
+$ php artisan make:auth
+The [layouts/app.blade.php] view already exists. Do you want to replace it? (yes/no) [no]: [空Enter]
+```
+
