@@ -389,7 +389,7 @@ VirtualBoxの共有フォルダに設定したディレクトリは、外部ス�
 ```
 
 ```
-# vi /etc/httpd/conf/httpd.conf
+# vim /etc/httpd/conf/httpd.conf
 EnableMMAP off
 EnableSendfile off
 ```
@@ -536,21 +536,8 @@ mbstring.http_output = pass
 mbstring.encoding_translation = Off
 mbstring.detect_order = auto
 
-; メモリ管理
-memory_limit = 128M
-post_max_size = 20M
-upload_max_filesize = 20M
-
-; セキュリティ関連
-expose_php = Off
-
 ; 日付関連
 date.timezone = "Asia/Tokyo"
-
-; その他
-short_open_tag = Off
-register_argc_argv = On
-max_execution_time = 60
 ```
 
 - Apacheに反映させるため、再起動
@@ -566,7 +553,7 @@ max_execution_time = 60
 # cat /var/www/html/index.php
 ```
 
-- http://swave.example.com
+- http://tutorial.example.com
 
 ```
 # rm -f /var/www/html/index.php
