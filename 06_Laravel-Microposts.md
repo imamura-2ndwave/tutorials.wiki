@@ -242,6 +242,8 @@ Route::get('/', function () {
 
 ### View ヘッダー（ナビバー）
 
+`resources/views/components/header.blade.php`
+
 ```
 <header>
     <nav class="navbar navbar-inverse navbar-static-top">
