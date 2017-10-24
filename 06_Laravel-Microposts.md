@@ -36,6 +36,14 @@ $ ls -l /data
 $ composer create-project --prefer-dist laravel/laravel /data/microposts "5.5.*"
 ```
 
+### Laravelバージョン確認
+
+```
+$ cd /data/microposts
+$ php artisan --version
+Laravel Framework 5.5.18
+```
+
 ### Publicディレクトリ
 
 Laravelをインストールできたら、Webサーバのドキュメント／Webルートがpublicディレクトリになるように設定してください。
@@ -45,13 +53,17 @@ Laravelをインストールできたら、Webサーバのドキュメント／W
 $ sudo vim /etc/httpd/conf.d/microposts.conf
 
 <VirtualHost *:80>
-    DocumentRoot /data/microposts
+    DocumentRoot /data/microposts/public
 
-    <Directory /data/microposts>
+    <Directory /data/microposts/public>
         AllowOverride All
         Require all granted
     </Directory>
 </VirtualHost>
+```
+
+```
+$ sudo systemctl restart httpd
 ```
 
 ### 設定ファイル
