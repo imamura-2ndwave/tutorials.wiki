@@ -440,6 +440,11 @@ $ git config --global user.email "imamura@2ndwave.jp"
 
 * git 設定の確認
 $ git config -l
+color.ui=true
+core.filemode=false
+core.ignorecase=false
+user.name=2ndwave.imamura
+user.email=imamura@2ndwave.jp
 ```
 
 ### PHP7.1のインストール
