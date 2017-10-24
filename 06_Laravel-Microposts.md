@@ -284,6 +284,10 @@ Route::get('/', function () {
 @endsection
 ```
 
+![https://i.gyazo.com/33c42faf177372b00613eb2c5388df69.png](https://i.gyazo.com/33c42faf177372b00613eb2c5388df69.png)
+
+このような表示になっていればokです。
+
 ## Git
 
 ```
