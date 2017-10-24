@@ -145,6 +145,16 @@ $ git add .
 $ git commit -m 'set timezone'
 ```
 
+## データベースの作成
+
+DB_DATABASE=microposts と環境変数を設定したので、 microposts データベースを作成します。
+
+```
+$ mysql -u vagrant -p
+mysql> CREATE DATABASE microposts;
+mysql> exit
+```
+
 ## tinker起動
 
 Laravel では php artisan tinker というコマンドを実行すると、Laravel の機能を REPL が起動します。
