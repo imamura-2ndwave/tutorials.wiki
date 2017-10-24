@@ -514,6 +514,8 @@ OpenSSL PHP拡張	Mbstring PHP拡張	XML PHP拡張
 
 ```
 # cp /etc/php.ini /etc/php.ini.org
+# mkdir -p /var/log/php
+# chown -R 777 /var/log/php
 ```
 
 - 変更点のみ
@@ -526,7 +528,7 @@ error_reporting = E_ALL | E_STRICT
 display_errors = On
 display_startup_errors = On
 log_errors = On
-error_log = /var/log/php_error.log
+error_log = /var/log/php/error.log
 
 ; 文字コード関連
 default_charset = "UTF-8"
@@ -565,7 +567,12 @@ http://2ndtrac.com/trac/swave/wiki/comopser
 
 ```
 # yum -y install --enablerepo=remi-php71 composer
+# composer -V
+Do not run Composer as root/super user! See https://getcomposer.org/root for details
+Composer version 1.5.2 2017-09-11 16:59:25
 ```
+
+Warningメッセージはrootユーザーではなく、一般ユーザーで実行しなさいという警告です。
 
 ### MySQL5.7 のインストール
 
@@ -582,7 +589,7 @@ http://2ndtrac.com/trac/swave/wiki/comopser
 # yum -y install https://dev.mysql.com/get/mysql57-community-release-el7-11.noarch.rpm
 # yum -y install mysql-community-server
 # mysql -V
-mysql  Ver 14.14 Distrib 5.7.19, for Linux (x86_64) using  EditLine wrapper
+mysql  Ver 14.14 Distrib 5.7.20, for Linux (x86_64) using  EditLine wrapper
 ```
 
 - 設定ファイルバックアップ
@@ -597,26 +604,33 @@ mysql  Ver 14.14 Distrib 5.7.19, for Linux (x86_64) using  EditLine wrapper
 ```
 # vi /etc/my.cnf
 
-# http://dev.mysql.com/doc/refman/5.7/ja/server-configuration-defaults.html
+# For advice on how to change settings please see
+# http://dev.mysql.com/doc/refman/5.7/en/server-configuration-defaults.html
 
 [mysqld]
-#====================
-# Global Buffer
-key_buffer_size = 32M
-innodb_buffer_pool_size = 256M
-innodb_log_buffer_size = 8M
+#
+# Remove leading # and set to the amount of RAM for the most important data
+# cache in MySQL. Start at 70% of total RAM for dedicated server, else 10%.
+# innodb_buffer_pool_size = 128M
+#
+# Remove leading # to turn on a very important data integrity option: logging
+# changes to the binary log between backups.
+# log_bin
+#
+# Remove leading # to set options mainly useful for reporting servers.
+# The server defaults are faster for transactions and fast SELECTs.
+# Adjust sizes as needed, experiment to find the optimal values.
+# join_buffer_size = 128M
+# sort_buffer_size = 2M
+# read_rnd_buffer_size = 2M
+datadir=/var/lib/mysql
+socket=/var/lib/mysql/mysql.sock
 
-#====================
-# Thread Buffer
-sort_buffer_size = 2M
-myisam_sort_buffer_size = 64K
-read_buffer_size = 1M
-join_buffer_size = 128M
-read_rnd_buffer_size = 2M
+# Disabling symbolic-links is recommended to prevent assorted security risks
+symbolic-links=0
 
-#====================
-# Log
-log_timestamps = SYSTEM
+# log-error=/var/log/mysqld.log
+pid-file=/var/run/mysqld/mysqld.pid
 
 # Binary Log
 server-id = 01
@@ -639,17 +653,7 @@ log_queries_not_using_indexes = 0
 general_log = 1
 general_log_file = /var/log/mysql/mysql-query.log
 
-#====================
-## System Data
-datadir = /var/lib/mysql
-socket = /var/lib/mysql/mysql.sock
-pid-file = /var/run/mysqld/mysqld.pid
-
-# Disabling symbolic-links is recommended to prevent assorted security risks
-symbolic-links = 0
-
-#====================
-### Encode
+# Encode
 character_set_server = utf8mb4
 collation_server = utf8mb4_unicode_ci
 
@@ -729,6 +733,14 @@ MySQLのrootユーザーの新しいパスワードは: `MySQL5.7` としてく�
 > GRANT ALL PRIVILEGES ON *.* TO vagrant@localhost IDENTIFIED BY 'MySQL5.7';
 > FLUSH PRIVILEGES;
 > SELECT Host, User FROM mysql.user;
++-----------+---------------+
+| Host      | User          |
++-----------+---------------+
+| localhost | mysql.session |
+| localhost | mysql.sys     |
+| localhost | root          |
+| localhost | vagrant       |
++-----------+---------------+
 ```
 
 - `vagrant@localhost` ユーザーが追加されて入ればok
@@ -748,14 +760,14 @@ $ mysql -u vagrant -p
 ```
 # wget https://dl.yarnpkg.com/rpm/yarn.repo -O /etc/yum.repos.d/yarn.repo
 # curl --silent --location https://rpm.nodesource.com/setup_6.x | bash -
-
 # yum -y install nodejs
+
 # node -v
 v6.11.4
-
-# yum -y install yarn
-# yarn --version
-1.2.0
+# npm -v
+3.10.10
+# yarn -v
+1.2.1
 ```
 
 ### 環境のbox化
