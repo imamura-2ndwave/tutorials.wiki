@@ -229,6 +229,14 @@ $ vagrant ssh-config --host=tutorial-vagrant >> ~/.ssh/config
 
 SSHに関しては以上です。引き続きvagrant内で環境設定を進めます。仮想環境へSSH接続し、rootユーザーに昇格してください。
 
+### yumのアップデート
+
+OSをアップデートします。
+
+```
+# yum -y update
+```
+
 ### 開発ツールの導入
 
 インストールしておいて損はないです。日本語サポートだったり、zip, unzip, wget コマンドなどその他便利コマンドがインストールされます。
