@@ -296,3 +296,52 @@ $ git diff
 $ git add .
 $ git commit -m 'top page'
 ```
+
+## ユーザ登録機能
+
+次に、ユーザ登録機能を作成していきます。
+
+### ユーザテーブルの設計
+
+ユーザ登録機能なので、 User モデルを作成していきますが、まずはユーザデータを永続保存するために microposts データベースに users テーブルが必要です。
+
+#### ユーザテーブル設計のマイグレーションファイル
+
+実は Laravel がユーザテーブル設計のためのマイグレーションファイルを予め作成してくれています。中身を確認して作成される users テーブルを把握しておきましょう。
+
+`database/migrations/2014_10_12_000000_create_users_table.php`
+
+```
+    public function up()
+    {
+        Schema::create('users', function (Blueprint $table) {
+            $table->increments('id');
+            $table->string('name');
+            $table->string('email')->unique();
+            $table->string('password');
+            $table->rememberToken();
+            $table->timestamps();
+        });
+    }
+
+    public function down()
+    {
+        Schema::drop('users');
+    }
+```
+
+users テーブルには、 id, name, email, password などのカラムが作成されます。
+
+### マイグレーションの実行
+
+では、マイグレーションを実行して、 users テーブルを作成することにします。
+
+```
+$ php artisan migrate
+
+Migration table created successfully.
+Migrated: 2014_10_12_000000_create_users_table
+Migrated: 2014_10_12_100000_create_password_resets_table
+```
+
+ユーザテーブル以外にもパスワードリセット用のマイグレーションファイルが予め作成されており、このときにパスワードリセット用のテーブルも作成されます。パスワードリセットについて詳しく知りたい方は[https://readouble.com/laravel/5.5/ja/authentication.html](認証 - Laravel 5.5)のパスワードリセットの項目をご覧ください。
