@@ -281,3 +281,12 @@ Route::get('/', function () {
     </div>
 @endsection
 ```
+
+## Git
+
+```
+$ git status
+$ git diff
+$ git add .
+$ git commit -m 'top page'
+```
