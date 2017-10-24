@@ -91,44 +91,32 @@ $ sudo chmod 777 /etc/hosts
 
 ## チュートリアル開始
 
+### 作業ディレクトリの作成
+
 ```
 $ mkdir -p ~/tutorials/tutorial-vagrant
 $ cd ~/tutorials/tutorial-vagrant
-$ vagrant init centos/7
-$ vagrant up
 ```
 
-- https://app.vagrantup.com/boxes/search
-  - `vagrant init` するときのboxはここから探します。
-  - https://app.vagrantup.com/centos/boxes/7 今回はこのboxを使用しています。
+### Vagrant CloudからCentOS7のboxファイルを探す
 
-### 初回スナップショット
+https://app.vagrantup.com/boxes/search
+標準的なboxであればVagrant Cloudから探しましょう。
+https://app.vagrantup.com/centos/boxes/7 今回はこのboxを使用しています。
 
-Vagrantでは `vagrant snapshot save <スナップショット名>` で簡単にスナップショット(バックアップ)が行えます。
-
-```
-$ vagrant snapshot save first
-```
-
-うまく保存できたらスナップショットの一覧を表示して確認しましょう。
-
-```
-$ vagrant snapshot list
-```
-
-また、 `vagrant snapshot restore <スナップショット名>` のコマンドでその状態に戻すことが可能です。
-
-```
-$ vagrant snapshot restore first
-```
-
-と実行すると先ほどスナップショットを取った起動した初期状態まで戻すことができます。
-スナップショットはいくつ取っても問題ないので切りが良いタイミングで残すようにしましょう。
-
-### 初期 Vagrantfile
+### Vagrantfileを作成
 
 vagrant init コマンドにより下記の Vagrantfile が生成されます。
 Vagrantfile ファイルはrubyで記述されています。
+
+```
+$ vagrant init centos/7
+$ ls ~/tutorials/tutorial-vagrant/Vagrantfile
+/Users/yuki/tutorials/tutorial-vagrant/Vagrantfile
+```
+
+Vagrantfileがコマンドを実行したディレクトリに生成されていることを確認します。
+Vagrantfileの中身を表示してみましょう。
 
 ```
 # -*- mode: ruby -*-
@@ -204,7 +192,7 @@ end
 ```
 
 ほとんどコメントアウトされています。実際に有効なのは下記の3行のみです。
-チュートリアルではややこしくなるのでコメントは削除して進めます。
+チュートリアルではややこしくなるので下記のように有効な行のみ残しコメントは削除して進めます。
 
 ```
 Vagrant.configure("2") do |config|
@@ -212,10 +200,49 @@ Vagrant.configure("2") do |config|
 end
 ```
 
+### CentOS7の仮想マシンを作成して起動する
+
 ```
-* 仮想環境へログイン
+$ vagrant up
+```
+
+初回はboxファイルのダウンロードがあるので少し時間が掛かります。エラーなく実行できればCentOS7の仮想マシンが作成され起動された状態となっています。
+
+### 初回スナップショット
+
+せっかくなので、スナップショットを作成してみましょう。
+Vagrantでは `vagrant snapshot save <スナップショット名>` で簡単にスナップショット(バックアップ)が行えます。
+
+```
+$ vagrant snapshot save first
+```
+
+うまく保存できたらスナップショットの一覧を表示して確認しましょう。
+
+```
+$ vagrant snapshot list
+```
+
+また、 `vagrant snapshot restore <スナップショット名>` のコマンドでその状態に戻すことが可能です。
+
+```
+$ vagrant snapshot restore first
+```
+
+と実行すると先ほどスナップショットを取った起動した初期状態まで戻すことができます。
+スナップショットはいくつ取っても問題ないので切りが良いタイミングで残すようにしましょう。
+
+### Vagrant仮想環境へログイン
+
+```
 $ vagrant ssh
-* rootユーザーへ昇格
+```
+
+### rootユーザーへ昇格
+
+プログラムのインストールなどは一般ユーザーには権限がないのでrootユーザーに昇格してインストール作業を行います。
+
+```
 $ sudo su -
 ```
 
@@ -271,23 +298,35 @@ OSをアップデートします。
 # yum -y groupinstall "Base" "Development tools" "Japanese Support"
 ```
 
-### 日本語化
+### タイムゾーンと言語設定
 
 ```
-# localectl
+* 変更前の確認
+# date
+Tue Oct 24 13:11:48 UTC 2017
 
+* 変更前の確認
+# localectl
+   System Locale: LANG=en_US.UTF-8
+       VC Keymap: us
+      X11 Layout: n/a
+
+* タイムゾーン設定
 # timedatectl set-timezone Asia/Tokyo
    System Locale: LANG=en_US.UTF-8
        VC Keymap: us
       X11 Layout: n/a
 
+* 言語、キーボード設定
 # localectl set-locale LANG=ja_JP.utf8
 # localectl set-keymap jp106
+
+* マニュアルの日本語化
 # yum -y install man-pages-ja
 
 * 確認
 # date
-Thu Oct 12 00:56:39 JST 2017
+Tue Oct 24 22:12:39 JST 2017
 
 # localectl
    System Locale: LANG=ja_JP.utf8
