@@ -758,23 +758,6 @@ $ mysql -u vagrant -p
 
 ログインできることを確認する。
 
-### Nodejs, yarnのインストール
-
-- https://nodejs.org/ja/download/package-manager
-
-```
-# wget https://dl.yarnpkg.com/rpm/yarn.repo -O /etc/yum.repos.d/yarn.repo
-# curl --silent --location https://rpm.nodesource.com/setup_6.x | bash -
-# yum -y install nodejs
-
-# node -v
-v6.11.4
-# npm -v
-3.10.10
-# yarn -v
-1.2.1
-```
-
 ### 環境のbox化
 
 自分で作った開発環境をbox化してみましょう。
