@@ -141,3 +141,36 @@ $ git config --global user.name "yuki.imamura"
 ```
 $ git config --local user.name "yuki.imamura"
 ```
+
+## バージョン管理の一連の流れ
+
+それではindex.htmlの準備から始めて、下記の順でバージョン管理を行います。
+
+- リポジトリの作成（初期化）
+- ファイルの変更
+- ファイルの変更箇所のステージ
+- コミット
+
+ファイルの変更状況や差分を確認するコマンドを挟みながら一連の流れを追ってみましょう。
+
+## commit-tutorialフォルダを作成し、移動
+
+それでは~/commit-tutorial/フォルダに移動しましょう。このフォルダ以下でチュートリアルを行います。
+
+```
+$ cd ~/
+$ mkdir commit-tutorial
+$ cd commit-tutorial/
+```
+
+## commit-tutorialフォルダにGitのリポジトリを作成する
+
+~/commit-tutorial/に移動しているかを確認してから先へ進みましょう。
+次に、git initというGitコマンドを使って、リポジトリを作成し、commit-tutorial/をGitのバージョン管理下に置きます。
+
+```
+$ git init
+Initialized empty Git repository in /home/vagrant/commit-tutorial/.git/
+```
+
+これは、「空のGitリポジトリを/home/vagrant/commit-tutorial/.git/に初期化しました」と書かれています。ここで重要なのは.git/です。この隠しフォルダがリポジトリの実体で、バージョン管理を行っています。.git/を直接操作してしまうとリポジトリが壊れてしまうので、触らないように注意してください。
