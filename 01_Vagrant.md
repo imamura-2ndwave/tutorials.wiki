@@ -579,6 +579,19 @@ Composer version 1.5.2 2017-09-11 16:59:25
 
 Warningメッセージはrootユーザーではなく、一般ユーザーで実行しなさいという警告です。
 
+### Composer 高速化
+
+一般ユーザー(vagrant)で実行する
+
+```
+* ミラーサイトの有効化
+$ composer config -g repos.packagist composer https://packagist.jp
+* 並列化プラグインのインストール
+$ composer global require hirak/prestissimo
+* キャッシュクリア
+$ composer clear-cache
+```
+
 ### MySQL5.7 のインストール
 
 - MariaDBのアンインストール
