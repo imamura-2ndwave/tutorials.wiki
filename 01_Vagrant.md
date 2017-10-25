@@ -204,9 +204,14 @@ end
 
 ```
 $ vagrant up
+$ vagrant status
+Current machine states:
+
+default                   running (virtualbox)
 ```
 
-初回はboxファイルのダウンロードがあるので少し時間が掛かります。エラーなく実行できればCentOS7の仮想マシンが作成され起動された状態となっています。
+`vagrant up`の初回はboxファイルのダウンロードと仮想マシンの作成があるので少し時間が掛かります。
+`vagrant status` でステータスが running となっていれば起動した状態になっていることを確認できます。
 
 ### 初回スナップショット
 
