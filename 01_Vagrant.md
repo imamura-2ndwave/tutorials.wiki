@@ -785,6 +785,14 @@ $ vagrant up
 ## 環境確認
 
 ```
+timedatectl
+localectl
+getenforce
+
+sudo systemctl status httpd
+sudo systemctl status mysqld
+sudo systemctl status yum-cron
+
 cat /etc/redhat-release
 git --version
 php -v
