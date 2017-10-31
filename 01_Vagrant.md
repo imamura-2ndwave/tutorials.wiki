@@ -771,39 +771,42 @@ $ mysql -u vagrant -p
 
 ログインできることを確認する。
 
-### 環境のbox化
+# 課題
 
-自分で作った開発環境をbox化してみましょう。
+## 自動環境構築
 
-```
-$ vagrant package
-```
-
-このコマンドを実行すると Vagrantfile と同じ箇所に package.box ファイルが作成されます。
-
-## オマケ
-
-### boxファイルから環境構築
+シェルスクリプトを使って、自動で環境構築（プロビジョニング）される状態にしましょう。
 
 ```
-$ vagrant box add tutorial package.box
-$ vagrant box list
-```
-
-テストディレクトリを作成
-
-```
-$ cd ..
-$ mkdir test-vagrant
-$ cd test-vagrant
-```
-
-テストディレクトリでチュートリアルの仮想環境を構築
-
-```
-$ vagrant init tutorial
+$ vagrant destroy
 $ vagrant up
-$ vagrant ssh
 ```
 
-boxファイルを相手に渡せばこれだけで同じ環境を作ることができます。
+## 環境確認
+
+```
+cat /etc/redhat-release
+git --version
+php -v
+composer -V
+mysql -V
+httpd -v
+node -v
+npm -v
+yarn -v
+mysql -e "SHOW VARIABLES LIKE '%character%'"
+mysql -e "SELECT HOST, USER FROM mysql.user"
+mysql -e "SHOW GRANTS"
+```
+
+## ヒント
+
+Vagrantfile
+
+```
+  # rootユーザーでプロビジョニング
+  config.vm.provision :install, type: :shell, :path => 'install.sh'
+  # vagrantユーザーでプロビジョニング
+  config.vm.provision :install_default_user, type: :shell, :path => 'install_default_user.sh', privileged: false
+```
+
